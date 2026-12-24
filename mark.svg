@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Mark Brown Digital Arts">
+  <path fill="#754193" d="M12 12h51v52H12z"/>
+  <path fill="#eb302e" d="M0 64V12h29l9 30 9-30h29v52H57V27L46 64H30L19 27v37z"/>
+  <circle cx="38" cy="10" r="10" fill="#754193"/>
+  <path fill="#f6bc28" d="M28 12h20a10.2 10.2 0 0 1-20 0zM94 12h30v52H94zM171 12h69v52h-69z"/>
+  <path fill="#171616" fill-rule="evenodd" d="M86 12h39c18 0 22 19 10 25 14 5 10 27-9 27H86zm19 12v8h15a4 4 0 0 0 0-8zm0 20v8h16a4 4 0 0 0 0-8zM176 64l22-52h21l21 52h-20l-2-6h-20l-2 6zm26-18h12l-6-16z"/>
+  <path fill="#eb302e" d="M128 12h36c36 0 36 52 0 52h-36c17-1 20-22 7-27 11-6 9-22-7-25z"/>
+  <path fill="#754193" d="M149 25h13c15 0 15 26 0 26h-13zM66 35h7v-8h3v22h-3v-8h-7z"/>
+  <path fill="#f6bc28" d="M76 27h3v8h8v6h-8v8h-3z"/>
+</svg>
