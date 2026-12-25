@@ -706,7 +706,10 @@ gl_FragColor=vec4((base+reflected*(.19+noise*.3))*wall*shadow,1.);
   function open(i, canvas) {
     if (!renderer)
       renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
-    else canvas.replaceWith(renderer.domElement);
+    else {
+      renderer.domElement.setAttribute("aria-label", canvas.getAttribute("aria-label"));
+      canvas.replaceWith(renderer.domElement);
+    }
     canvas = renderer.domElement;
     canvas.setAttribute("aria-busy", "true");
     room = i;
