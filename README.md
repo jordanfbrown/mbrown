@@ -15,14 +15,14 @@ You start facing *Birdland* in NightBlooms. Turn around to explore the aisles be
 
 ## Maintaining the collection
 
-This private preview of [mbrownarts.com](https://mbrownarts.com/) includes 13 galleries with 462 artwork entries, 58 unique book titles, 47 journal posts, five press items and the biography. The original import consolidated repeated book listings. Two old image URLs returned page-not-found responses in The Life of a Cowboy and You Nailed It.
+This gallery based on [mbrownarts.com](https://mbrownarts.com/) includes 13 galleries with 462 artwork entries, 58 unique book titles, 47 journal posts, five press items and the biography. The original import consolidated repeated book listings. Two old image URLs returned page-not-found responses in The Life of a Cowboy and You Nailed It.
 
-- `collection.js` contains the archive and Mark’s writing. Originals in `art/` supply the full-size inspection view. The brief observations in `notes.js` were written for the tour. Keep them in the same series and work order as the archive.
+- `collection.js` contains the archive and Mark’s writing. Originals in `art/` supply the full-size inspection view. The brief observations in `notes.js` were written for the tour. Each note is keyed by series ID and image filename so it stays with the work if you rearrange the gallery.
 - `room.js` builds the scene, renders reflections and handles movement. `gallery.js` and `gallery.css` handle the tour interface. `app.js` and `style.css` handle routing and the archive pages.
 - `textures/` holds the surface materials and a WebP preview pack per room. Local file security limits direct use of local image paths in WebGL. The browser loads one room pack at a time. If images or their order change, regenerate the packs from the project root with `node tools/prepare.cjs` using Node.js and Sharp.
 - Run `node tools/check.cjs` from the project root with Playwright and Google Chrome installed. It checks navigation, selects each framed work from its viewing position, decodes the original image, checks note coverage and reports animation frame rates during camera turns. Load time and still views are excluded. Frame rate varies with device, display and browser.
 
-The contact and subscription links use the original site. Publisher, press, video and other external links require internet access. The preview does not sync with WordPress.
+The contact and subscription links use the original site. Publisher, press, video and other external links require internet access. The gallery does not sync with WordPress.
 
 Three.js r160 is bundled in `vendor/` with its MIT license. Instrument Serif and DM Sans are bundled with their licenses in `fonts/`. The custom MBDA logo is in `mark.svg`.
 

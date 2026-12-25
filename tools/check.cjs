@@ -41,15 +41,18 @@ async function check() {
       await waitForArt();
       await p.waitForTimeout(550);
       const count = await p.evaluate(async () => {
-        if (viewNotes[current].length !== active.works.length)
+        const notes = viewNotes[active.id];
+        if (Object.keys(notes).length !== active.works.length)
           throw Error(active.name);
         for (const [i, work] of active.works.entries()) {
-          if (!viewNotes[current][i]) throw Error(work.title);
+          if (!notes[work.file]?.trim()) throw Error(work.title);
           exhibition.approach(i);
           await new Promise(requestAnimationFrame);
           window.dispatchEvent(new KeyboardEvent("keydown", { key: "e" }));
           if (!viewer.open || slide !== i)
             throw Error("Cannot select " + work.title);
+          if (viewer.querySelector(".description p")?.textContent !== notes[work.file])
+            throw Error("Wrong viewing note for " + work.title);
           await document.querySelector(".image-area img").decode();
           viewer.close();
         }
