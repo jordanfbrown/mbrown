@@ -1,21 +1,29 @@
 # Mark McAfee Brown
 
-Open [index.html](index.html) in a browser. Keep the entire folder together when moving it to another computer. No installation or server is needed.
+Open [index.html](index.html) in a browser with WebGL enabled. Keep the folder together when moving it to another computer. The tour runs locally without a server, build step or internet connection. A browser without WebGL opens the photographic index.
 
-Start with *Birdland* from NightBlooms. Use the arrow keys or swipe to change series. Open a gallery to read Mark’s notes and select any work to see its full composition. Escape closes the viewer. The MBDA logo returns to the front page.
+## Visiting the gallery
 
-## Design references
+You start facing *Birdland* in NightBlooms. Turn around to explore the aisles behind you. The doorway at the far end leads to the next project.
 
-- [Format’s artist portfolio selection](https://www.format.com/magazine/artist-portfolio-websites) inspired the change of pace between the wide opening image and the quieter gallery layouts.
-- [Hiroshi Sugimoto’s Seascapes](https://www.sugimotohiroshi.com/seascapes-1) pairs a series with the artist’s own writing. Each gallery here keeps Mark’s original notes one click away.
-- [Edward Burtynsky’s Water](https://www.edwardburtynsky.com/projects/photographs/water) informed the separation of photographic projects, related publications and artist information.
+- Drag to look around. Tap or click the floor to walk there.
+- Walk with W and S, sidestep with A and D, or use the arrow keys to walk and turn. Hold Shift to move faster.
+- Select an artwork or its label, or press E to inspect the work straight ahead. Click the image to zoom and drag to pan. Swipe an unzoomed image or use the left and right arrows to change works. Escape closes the viewer.
+- Select the room title to read Mark’s series notes or open a work directly. **View in room** places you in front of that work.
+- Use **Rooms** or the arrows at lower right to change projects. Each room has its own link, such as [Iceland](index.html#room/iceland).
+- The menu includes the original [gallery index](index.html#galleries), books, journal, biography and contact page.
 
-## Content and maintenance
+## Maintaining the collection
 
-This is a private, static preview of [mbrownarts.com](https://mbrownarts.com/). The archive contains 13 galleries with 462 entries, 58 unique book titles, 47 journal posts, five press items and the biography. Repeated book listings were consolidated. Two old image URLs returned page-not-found responses in The Life of a Cowboy and You Nailed It. Cover previews crop to fit. The gallery viewer preserves the full images.
+This private preview of [mbrownarts.com](https://mbrownarts.com/) includes 13 galleries with 462 artwork entries, 58 unique book titles, 47 journal posts, five press items and the biography. The original import consolidated repeated book listings. Two old image URLs returned page-not-found responses in The Life of a Cowboy and You Nailed It.
 
-The contact and subscription links use the original site. Publisher, press, video and other external links require internet access. No forms are submitted by this preview. Nothing syncs with WordPress.
+- `collection.js` contains the archive and Mark’s writing. Originals in `art/` supply the full-size inspection view. The brief observations in `notes.js` were written for the tour. Keep them in the same series and work order as the archive.
+- `room.js` builds the scene, renders reflections and handles movement. `gallery.js` and `gallery.css` handle the tour interface. `app.js` and `style.css` handle routing and the archive pages.
+- `textures/` holds the surface materials and a WebP preview pack per room. Local file security limits direct use of local image paths in WebGL. The browser loads one room pack at a time. If images or their order change, regenerate the packs from the project root with `node tools/prepare.cjs` using Node.js and Sharp.
+- Run `node tools/check.cjs` from the project root with Playwright and Google Chrome installed. It checks navigation, selects each framed work from its viewing position, decodes the original image, checks note coverage and reports animation frame rates during camera turns. Load time and still views are excluded. Frame rate varies with device, display and browser.
 
-Edit content in collection.js, behavior in app.js and visual styles in style.css. Local images are in art/. The custom MBDA logo is in mark.svg. Instrument Serif and DM Sans are bundled with their licenses in fonts/.
+The contact and subscription links use the original site. Publisher, press, video and other external links require internet access. The preview does not sync with WordPress.
 
-Art and writing © Mark McAfee Brown. Review permissions for third-party images and links before any public launch.
+Three.js r160 is bundled in `vendor/` with its MIT license. Instrument Serif and DM Sans are bundled with their licenses in `fonts/`. The custom MBDA logo is in `mark.svg`.
+
+Art and original writing © Mark McAfee Brown. Review permissions for third-party images and links before any public launch.

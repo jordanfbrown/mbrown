@@ -75,8 +75,6 @@ footer,
 .steps,
 .view,
 .bar,
-.roles,
-.index,
 .press,
 .stories a {
   display: flex;
@@ -107,8 +105,7 @@ nav a,
   position: relative;
   padding: 10px 0;
 }
-.active:before,
-.roles b {
+.active:before {
   content: "";
   width: 6px;
   height: 6px;
@@ -129,86 +126,27 @@ nav a,
 #menu {
   display: none;
 }
-.home {
-  text-align: center;
-  overflow: hidden;
-  min-height: calc(100svh - clamp(80px, 7vw, 120px));
-  padding: 1.5vw 0 4vw;
-}
-.home h1 {
-  font-size: 9.45vw;
-  line-height: 1;
-  letter-spacing: -0.042em;
-}
 i {
   font-family: Display, serif;
   font-weight: 400;
 }
-.roles,
 small,
-.index,
 .back,
 .filters {
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.roles {
-  justify-content: center;
-  gap: 16px;
-  margin: 1.5vw 0 3.5vw;
-  letter-spacing: 0.17em;
-}
-.roles b {
-  width: 4px;
-  height: 4px;
-}
-.stage {
-  height: min(350px, var(--source-height), clamp(22vw, 43svh, 27vw));
-  grid-template-rows: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(
-      var(--width),
-      var(--source-width),
-      900px
-    ) minmax(0, 1fr);
-  justify-content: center;
-  align-items: center;
-  gap: 2.3vw;
-  touch-action: pan-y;
-}
-.stage a,
-.stage button {
-  display: block;
-  overflow: hidden;
-  height: 100%;
-}
 
-.stage img,
 .grid img {
   height: 100%;
   object-fit: cover;
   transition: filter 0.25s;
 }
-.stage button {
-  height: 78%;
-  min-height: 0;
-  max-width: 560px;
-  width: 100%;
-}
-.stage button:first-child {
-  justify-self: end;
-}
-.stage button:first-child img {
-  object-position: 72% 50%;
-}
-.stage button:last-child img {
-  object-position: 27% 50%;
-}
 .bar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  width: min(var(--width), var(--source-width), 900px);
+  width: min(var(--width), 900px);
   margin: 1.65vw auto 0;
 }
 .steps {
@@ -248,22 +186,6 @@ small,
   justify-self: end;
   gap: 13px;
   font-size: 15px;
-}
-.index {
-  width: fit-content;
-  margin: 4.5vw auto 0;
-  gap: 12px;
-  font-size: 11px;
-}
-.index span {
-  width: 6px;
-  height: 6px;
-  box-shadow:
-    8px 0,
-    0 8px,
-    8px 8px;
-  background: currentColor;
-  margin: -8px 8px 0 0;
 }
 footer {
   border-top: 1px solid var(--line);
@@ -523,9 +445,6 @@ dialog::backdrop {
     background: white;
     color: black;
   }
-  .stage :is(a, button):hover img {
-    filter: brightness(1.06);
-  }
 }
 @media (max-width: 900px) {
   :root {
@@ -535,16 +454,8 @@ dialog::backdrop {
   .bar {
     margin-top: 20px;
   }
-  .home {
-    min-height: auto;
-    padding-block: 5vw 10vw;
-  }
   .caption {
     font-size: 28px;
-  }
-  .roles {
-    margin: 22px 0 44px;
-    font-size: 10px;
   }
   .shelf {
     grid-template-columns: repeat(3, 1fr);
@@ -556,9 +467,6 @@ dialog::backdrop {
   .split > img {
     max-height: 44vh;
     object-position: left;
-  }
-  .index {
-    margin-top: 9vw;
   }
 }
 @media (max-width: 700px) {
@@ -591,21 +499,6 @@ dialog::backdrop {
     font: 36px Display;
     border-bottom: 1px solid var(--line);
   }
-  .home {
-    padding-top: 8vw;
-  }
-  .home h1 {
-    font-size: 12.25vw;
-  }
-  .roles {
-    font-size: clamp(8px, 2vw, 11px);
-    gap: 2.2vw;
-    letter-spacing: 0.09em;
-    margin: 20px 0 9vw;
-  }
-  .stage {
-    gap: 3vw;
-  }
 
   .bar {
     grid-template-columns: 1fr 1fr;
@@ -637,9 +530,6 @@ dialog::backdrop {
   }
   .view svg {
     width: 20px;
-  }
-  .index {
-    margin-top: 12vw;
   }
   h1 {
     font-size: 13vw;
@@ -714,33 +604,6 @@ dialog::backdrop {
     transition: none !important;
   }
 }
-.home h1 {
-  word-spacing: 0.055em;
-}
-@media (max-width: 900px) {
-  .stage {
-    height: min(32vw, var(--source-height));
-  }
-}
-@media (max-width: 700px) {
-  .stage {
-    height: min(45vw, var(--source-height));
-  }
-  .home h1 {
-    font-size: 13.2vw;
-  }
-}
-@media (min-width: 901px) and (min-aspect-ratio: 17/10) {
-  .home {
-    padding-top: 0.5vw;
-  }
-  .roles {
-    margin: 1.1vw 0 2.6vw;
-  }
-  .stage {
-    height: min(350px, var(--source-height), clamp(22vw, 41svh, 26vw));
-  }
-}
 @media (min-width: 701px) and (max-width: 1050px) {
   .caption {
     max-width: 30vw;
@@ -754,14 +617,6 @@ dialog::backdrop {
   .circle {
     width: 36px;
     height: 36px;
-  }
-}
-@media (max-width: 700px) {
-  .home {
-    padding-bottom: 15vw;
-  }
-  .roles {
-    font-size: clamp(8px, 2.25vw, 12px);
   }
 }
 
@@ -779,11 +634,5 @@ article figcaption {
 @media (max-width: 700px) {
   article.page {
     max-width: 100%;
-  }
-}
-
-@media (min-width: 701px) {
-  .home .caption {
-    font-size: clamp(26px, 3vw, 38px);
   }
 }

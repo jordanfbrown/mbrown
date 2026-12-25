@@ -1,4 +1,12 @@
 const { series, books, posts, media, bio, portrait } = archive;
+// Some titles in the WordPress export contain double-encoded punctuation.
+for (const project of series)
+  for (const work of project.works) {
+    work.title = work.title
+      .replaceAll("&amp;", "&")
+      .replaceAll("&#8211;", "–")
+      .replaceAll("&#039;", "’");
+  }
 const $ = (s) => document.querySelector(s);
 const main = $("main"),
   viewer = $("dialog"),
@@ -22,43 +30,7 @@ let current = 0,
   slide,
   route;
 function galleries() {
-  return `<section class="page" id="galleries"><div class="heading"><h2>All <i>galleries</i></h2><small>13 series</small></div><div class="grid">${series.map((s, i) => `<a href="#${s.id}">${img(s.cover)}<div class="row">${s.name}<small>${s.works.length} works</small></div></a>`).join("")}</div></section>`;
-}
-function home() {
-  main.innerHTML = `<section class="home"><h1>Mark <i>McAfee</i> Brown</h1><div class="roles">Artist <b></b> Photographer <b></b> Writer <b></b> Designer</div>
- <div class="stage"></div>
- <div class="bar"><div class="steps">${controls("gallery")}</div><div class="caption" aria-live="polite"></div><a class="view"></a></div>
- <a class="index" href="#galleries"><span></span> All galleries</a></section>${galleries()}`;
-  draw();
-}
-function draw(step = 0) {
-  current = wrap(current + step);
-  const s = series[current];
-  const [width, height] = sizes[s.cover];
-  $(".home").style.setProperty("--source-width", width + "px");
-  $(".home").style.setProperty("--source-height", height + "px");
-  $(".stage").innerHTML = [-1, 0, 1]
-    .map((d) => {
-      const a = series[wrap(current + d)];
-      return d
-        ? `<button data-step="${d}" aria-label="Show ${a.name}">${img(a.cover, "", false)}</button>`
-        : `<a href="#${s.id}" aria-label="Explore ${s.name}">${img(s.cover, "", false)}</a>`;
-    })
-    .join("");
-  $(".caption").innerHTML = `<a href="#${s.id}">${s.name}</a>`;
-  $(".steps").querySelector("span")?.remove();
-  $(".steps").insertAdjacentHTML(
-    "beforeend",
-    `<span>${num(current + 1)} <em>/</em> ${num(series.length)}</span>`,
-  );
-  $(".view").href = "#" + s.id;
-  $(".view").innerHTML = "View gallery " + arrow;
-  if (step && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    $(".stage").animate(
-      [{ opacity: 0.6, transform: "translateX(" + step * 28 + "px)" }, {}],
-      { duration: 420, easing: "ease-out" },
-    );
-  }
+  return `<section class="page" id="galleries"><div class="heading"><h1>All <i>galleries</i></h1><small>13 series</small></div><div class="grid">${series.map((s, i) => `<a href="#${s.id}">${img(s.cover)}<div class="row">${s.name}<small>${s.works.length} works</small></div></a>`).join("")}</div></section>`;
 }
 function workGrid(works) {
   // Balance each row by the combined aspect ratios, keeping the artist's order.
@@ -87,7 +59,7 @@ function gallery(s) {
   active = s;
   current = series.indexOf(s);
   const next = series[wrap(current + 1)];
-  main.innerHTML = `<section class="page"><a class="back" href="#galleries">← All galleries</a><h1>${s.name}</h1>
+  main.innerHTML = `<section class="page"><a class="back" href="#galleries">← All galleries</a><h1>${s.name}</h1><a class="link" href="#room/${s.id}">Enter 3D room →</a>
  <details><summary>Artist’s notes</summary><div class="prose">${s.notes}</div></details>
  <div class="works">${workGrid(s.works)}</div>
  <div class="heading"><small>Next gallery</small><a href="#${next.id}">${next.name} →</a></div></section>`;
@@ -111,7 +83,8 @@ function showWork(i) {
 }
 function step(d) {
   if (viewer.open && viewer.className === "lightbox") showWork(slide + d);
-  else if (!viewer.open && $(".stage")) draw(d);
+  else if (viewer.open && viewer.classList.contains("inspection"))
+    inspect(slide + d);
 }
 function bookList() {
   main.innerHTML = `<section class="page"><h1>Books</h1><div class="filters"><label>Collection <select><option value="">All books</option>${[...new Set(books.map((b) => b.cat))].map((c) => "<option>" + c + "</option>").join("")}</select></label></div>
@@ -152,6 +125,8 @@ function about() {
  <div id="media"><h2>In the <i>media</i></h2>${media.map((m) => `<div class="press">${img(m.file)}${external(m.url, m.title)}</div>`).join("")}</div></section>`;
 }
 function render() {
+  exhibition.close();
+  document.body.classList.remove("tour");
   viewer.close();
   toggle(false);
   route = location.hash.slice(1) || "home";
@@ -165,25 +140,24 @@ function render() {
   else if (["about", "media"].includes(route)) about();
   else if (route === "contact")
     main.innerHTML = `<section class="page split">${img(series[2].cover)}<div><h1>Contact <i>Mark</i></h1><div class="prose"><p>All works are available as archival inkjet prints. For sizes, prices and shipping, include the title of the work and your location in your message.</p></div>${external("https://mbrownarts.com/contact-sales/", "Open Mark’s contact form")}</div></section>`;
-  else home();
-  const section =
-    s || $(".stage")
-      ? "galleries"
-      : p
-        ? "journal"
-        : route === "media"
-          ? "about"
-          : route;
+  else if (route === "galleries") main.innerHTML = galleries();
+  else {
+    tour(series.findIndex((a) => route === "room/" + a.id));
+    return;
+  }
+  const section = s
+    ? "galleries"
+    : p
+      ? "journal"
+      : route === "media"
+        ? "about"
+        : route;
   document
     .querySelectorAll("header a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + section));
   document.title =
-    (s?.name || p?.title || $("h1").textContent) +
-    ($(".stage")
-      ? " — Artist, Photographer, Writer & Designer"
-      : " — Mark McAfee Brown");
-  if (route === "galleries" || route === "media")
-    $("#" + route).scrollIntoView();
+    (s?.name || p?.title || $("h1").textContent) + " — Mark McAfee Brown";
+  if (route === "media") $("#" + route).scrollIntoView();
   else scrollTo(0, 0);
 }
 function toggle(open) {
@@ -209,14 +183,14 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input,select")) return;
   if (e.key === "Escape") toggle(false);
-  if (!viewer.open && $(".stage")?.getBoundingClientRect().bottom < 0) return;
+
   if (e.key === "ArrowLeft" || e.key === "ArrowRight")
     step(e.key === "ArrowRight" ? 1 : -1);
 });
 let touch;
 document.addEventListener(
   "touchstart",
-  (e) => (touch = e.target.closest(".stage,.piece") && e.touches[0]),
+  (e) => (touch = e.target.closest(".piece") && e.touches[0]),
   { passive: true },
 );
 document.addEventListener("touchend", (e) => {

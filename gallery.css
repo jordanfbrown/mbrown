@@ -1,0 +1,505 @@
+.tour,
+.panel {
+  --warm: #e7c999;
+  color: #fffdf7;
+  background: #171716;
+}
+.tour {
+  overflow: hidden;
+}
+.tour :is(header, footer) {
+  display: none;
+}
+.tour canvas,
+.shade {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.tour canvas {
+  cursor: grab;
+}
+.tour canvas:active {
+  cursor: grabbing !important;
+}
+.shade {
+  pointer-events: none;
+  background:
+    linear-gradient(#080807ae, transparent 20%, transparent 68%, #090907cf),
+    radial-gradient(ellipse, transparent 48%, #0b090633);
+}
+.upper,
+.lower {
+  position: fixed;
+  left: 3.2vw;
+  right: 3.2vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.upper > *,
+.lower > * {
+  pointer-events: auto;
+}
+.upper {
+  top: 3.8vh;
+}
+.lower {
+  bottom: 5vh;
+  align-items: end;
+}
+.signature {
+  font:
+    normal clamp(30px, 2.55vw, 52px)/1 Display,
+    serif;
+  letter-spacing: -0.025em;
+  word-spacing: 0.045em;
+}
+.tools,
+.glass,
+.tips,
+.tips span,
+.kicker,
+.tips b,
+.room-heading h1,
+.read-actions {
+  display: flex;
+  align-items: center;
+}
+.tools {
+  gap: 12px;
+}
+.glass,
+.panel .circle {
+  border-radius: 50px;
+  border: 1px solid #ffffff60;
+  background: #15141140;
+  backdrop-filter: blur(12px);
+  width: 46px;
+  height: 46px;
+  justify-content: center;
+  transition: 0.2s;
+}
+.glass:hover,
+.panel .circle:hover,
+.glass:focus-visible {
+  background: #fcfaf2;
+  color: #201d1a;
+}
+[data-action="rooms"] {
+  width: auto;
+  padding: 0 20px;
+  gap: 10px;
+  font-size: 15px;
+}
+[data-action="rooms"] svg {
+  width: 17px;
+}
+.room-heading {
+  text-align: left;
+  max-width: 30vw;
+}
+.kicker {
+  font:
+    600 12px/1.5 Sans,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--warm);
+  gap: 10px;
+}
+.kicker:before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  margin-right: 3px;
+}
+.kicker span {
+  opacity: 0.65;
+}
+.room-heading h1 {
+  font-size: clamp(46px, 4.45vw, 86px);
+  gap: 17px;
+  margin-top: 9px;
+  line-height: 1;
+}
+.room-heading h1 svg {
+  width: 20px;
+  flex: none;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+.room-heading:hover h1,
+.read-actions button:hover,
+.read-actions a:hover,
+.directory > *:hover,
+.tips:hover {
+  color: var(--warm);
+}
+.lower .glass {
+  width: 54px;
+  height: 54px;
+}
+.lower .glass svg {
+  width: 25px;
+  height: 25px;
+}
+.tips {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  height: 48px;
+  font-size: 14px;
+  text-shadow: 0 1px 5px #000;
+}
+.tips span {
+  gap: 10px;
+  padding: 0 20px;
+  height: 18px;
+}
+.tips span + span {
+  border-left: 1px solid #ffffff55;
+}
+.tips b {
+  gap: 4px;
+}
+kbd {
+  border-radius: 4px;
+  border: 1px solid #fffc;
+  line-height: 20px;
+  min-width: 22px;
+  font: 500 12px/20px Sans;
+}
+.touch-help {
+  display: none;
+}
+.panel {
+  padding: 48px;
+  width: min(92vw, 570px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  border: 1px solid #ffffff25;
+  scrollbar-color: #777 transparent;
+}
+.panel::backdrop {
+  backdrop-filter: blur(10px);
+  background: #080706ad;
+}
+.panel.wide {
+  width: min(1040px, 92vw);
+}
+.panel h2 {
+  margin: 15px 0 25px;
+  font-size: clamp(42px, 4.4vw, 78px);
+}
+.panel p,
+.panel .prose {
+  font: 400 17px/1.6 Sans;
+  color: #dedbd4;
+}
+.panel .prose {
+  max-width: 72ch;
+}
+.panel .close {
+  position: fixed;
+  top: max(7vh, 20px);
+  right: max(6vw, 20px);
+  display: grid;
+  place-items: center;
+  background: #171716bd;
+}
+.panel .close:hover {
+  background: #fff;
+}
+.panel:not(.inspection) .close {
+  position: sticky;
+  float: right;
+  top: 0;
+  margin: -16px -16px 0 0;
+}
+.room-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 32px 18px;
+  margin-top: 26px;
+}
+.room-list > * {
+  text-align: left;
+  font-size: 16px;
+  align-self: start;
+}
+.room-list span {
+  color: var(--warm);
+  font-size: 12px;
+  margin-right: 10px;
+}
+.room-list img {
+  object-fit: cover;
+  height: 124px;
+  margin-bottom: 12px;
+  background: #101010;
+}
+.room-list button img {
+  object-fit: contain;
+}
+.room-list > *:hover img,
+.room-list [aria-current] img {
+  outline: 1px solid var(--warm);
+  outline-offset: 4px;
+}
+.directory {
+  display: grid;
+  text-align: left;
+  margin-top: 40px;
+  font: 38px Display;
+}
+.directory > * {
+  text-align: left;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff30;
+}
+.inspection {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: #111110;
+}
+.inspection[open] {
+  display: flex;
+  flex-direction: column;
+}
+.image-area {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: none;
+  margin: 5vh 5vw 0;
+}
+.image-area img {
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.image-area.zoom {
+  cursor: grab;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.zoom img {
+  width: 300%;
+  height: 300%;
+}
+.reading {
+  margin: 4vh 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.reading h2 {
+  margin: 10px 0;
+  font-size: clamp(36px, 3.5vw, 72px);
+}
+.reading p {
+  margin: 0;
+  max-width: 68ch;
+}
+.read-actions {
+  justify-content: end;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+  min-width: 325px;
+}
+.read-actions .tools {
+  width: 100%;
+  justify-content: end;
+}
+@media (max-width: 1150px) {
+  .tips span {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .room-heading h1 {
+    font-size: 40px;
+  }
+  .room-heading {
+    max-width: 28vw;
+  }
+}
+@media (pointer: coarse), (max-width: 950px) {
+  .tips {
+    display: none;
+  }
+  .touch-help {
+    display: block;
+    position: fixed;
+    bottom: 2.5dvh;
+    width: 100%;
+    font-size: 13px;
+    color: #eee;
+  }
+  .lower {
+    bottom: 8dvh;
+  }
+  .room-heading {
+    max-width: 60vw;
+  }
+}
+@media (max-width: 720px) {
+  .upper,
+  .lower {
+    left: 5vw;
+    right: 5vw;
+  }
+  .signature {
+    font-size: clamp(21px, 6vw, 32px);
+  }
+  .tools {
+    gap: 6px;
+  }
+  .glass,
+  .lower .glass,
+  .panel .circle {
+    width: 39px;
+    height: 39px;
+  }
+  [data-action="rooms"] {
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .room-heading h1 {
+    gap: 9px;
+    font-size: clamp(30px, 9vw, 46px);
+  }
+  .kicker {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .kicker:before {
+    width: 20px;
+  }
+  .panel:not(.inspection) {
+    padding: 28px;
+  }
+  .reading {
+    display: block;
+    margin: 20px 5vw;
+  }
+  .reading p,
+  .panel .prose {
+    font-size: 15px;
+  }
+  .read-actions {
+    margin-top: 18px;
+    min-width: 0;
+    justify-content: space-between;
+    font-size: 13px;
+    gap: 12px;
+  }
+  .read-actions .tools {
+    justify-content: space-between;
+  }
+  .image-area {
+    margin-top: 8vh;
+  }
+  .panel .close {
+    top: 14px;
+    right: 14px;
+  }
+}
+@media (max-height: 550px) {
+  .reading {
+    margin: 2vh 4vw;
+  }
+  .reading p {
+    font-size: 14px;
+  }
+  .reading h2 {
+    font-size: 28px;
+    margin: 4px 0;
+  }
+  .read-actions {
+    min-width: 285px;
+    font-size: 12px;
+    gap: 9px;
+  }
+  .room-heading h1 {
+    font-size: 30px;
+  }
+  .touch-help {
+    width: 42%;
+    left: 29%;
+  }
+}
+.loading {
+  display: none;
+  position: fixed;
+  inset: 45% 0 auto;
+  text-align: center;
+  font-size: 14px;
+  pointer-events: none;
+}
+.tour canvas[aria-busy="true"] {
+  opacity: 0.15;
+}
+[aria-busy="true"] ~ .loading {
+  display: block;
+  animation: appear 0.3s 0.2s backwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour canvas[aria-busy="false"] {
+    animation: appear 0.35s ease-out;
+  }
+  .panel[open] {
+    animation: appear 0.18s ease-out;
+  }
+}
+.tour a:hover:not(.logo),
+.tour .room-list button:hover,
+.tour summary:hover {
+  color: var(--warm);
+}
+.tour :focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+@media (min-width: 951px) and (max-width: 1300px) {
+  .room-heading {
+    max-width: 25vw;
+  }
+  .room-heading h1 {
+    font-size: 3.65vw;
+  }
+  .tips span {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 360px) {
+  .signature {
+    max-width: 135px;
+  }
+  .room-heading {
+    max-width: 57vw;
+  }
+}
