@@ -95,9 +95,11 @@ function inspect(i) {
   slide = wrap(i, active.works.length);
   const w = active.works[slide];
   const alt = viewNotes[active.id]?.[w.file] || w.title;
+  const context = artworkStories[active.id]?.[w.file];
   panel(
     `<div class="image-area"><img src="${w.file}" alt="${esc(alt)}"></div>
-<div class="reading"><div class="description"><span class="kicker">${active.name} · ${num(slide + 1)} / ${active.works.length}</span><h2>${esc(w.title)}</h2></div>
+<div class="reading"><div class="description"><span class="kicker">${active.name} · ${num(slide + 1)} / ${active.works.length}</span><h2>${esc(w.title)}</h2>
+${context ? `<p>${esc(context)}</p>` : ""}</div>
 <div class="read-actions"><div class="tools">${tool("earlier", "Previous work", "left")}${tool("zoom", "Zoom artwork", "inspect")}${tool("later", "Next work", "right")}</div>
 <button data-action="locate">View in room</button><button data-action="collection">Artist’s notes</button><a href="#contact">Print inquiry ↗</a></div></div>`,
     "inspection",

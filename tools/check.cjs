@@ -46,6 +46,11 @@ async function check() {
       await p.waitForTimeout(550);
       const count = await p.evaluate(async () => {
         const notes = viewNotes[active.id];
+        const stories = artworkStories[active.id] ?? {};
+        for (const [file, text] of Object.entries(stories)) {
+          if (!notes[file] || !text.trim() || text === notes[file])
+            throw Error("Invalid artwork story for " + file);
+        }
         if (Object.keys(notes).length !== active.works.length)
           throw Error(active.name);
         for (const [i, work] of active.works.entries()) {
@@ -58,8 +63,10 @@ async function check() {
           const image = viewer.querySelector(".image-area img");
           if (image.alt !== notes[work.file])
             throw Error("Wrong alt text for " + work.title);
-          if (viewer.querySelector(".description h2").textContent !== work.title ||
-              viewer.querySelector(".description p"))
+          if (
+            viewer.querySelector(".description h2").textContent !== work.title ||
+            viewer.querySelector(".description p")?.textContent !== stories[work.file]
+          )
             throw Error("Unexpected label for " + work.title);
           await image.decode();
           viewer.close();

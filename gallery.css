@@ -316,6 +316,12 @@ kbd {
   margin: 10px 0;
   font-size: clamp(36px, 3.5vw, 72px);
 }
+.description p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.5;
+}
 .read-actions {
   justify-content: end;
   flex-wrap: wrap;

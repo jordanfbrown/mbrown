@@ -1,8 +1,8 @@
-// Viewing notes for the tour. Mark’s original series statements are in collection.js.
+// Image descriptions for screen readers. Visible stories are stored separately below.
 const viewNotes = {
   "nightblooms": {
     // Birdland
-    "art/7046825bd069.jpg": "Brown used a flatbed scanner as his camera, laying flowers on the glass. Here two birds of paradise take flight, trailing long streaks of violet.",
+    "art/7046825bd069.jpg": "Two red bird-of-paradise flowers take flight against a black background, trailing long streaks of violet and green.",
     // Attraction
     "art/bfa466ada2e4.jpg": "The two flowers face away from each other. It’s the fans of red and gold behind them that seem to be drawing together.",
     // Speed of Flight
@@ -100,7 +100,7 @@ const viewNotes = {
     // Crater Lake North
     "art/bc7782c9b9f2.jpg": "A ridge fills the foreground of this view of Crater Lake. Beyond it, Wizard Island rises from the blue near the right shore.",
     // Crater Lake South
-    "art/1b10a366b279.jpg": "In the view from the south, a pale snowy ridge hides the near shore of Crater Lake. The far rim catches the light.",
+    "art/1b10a366b279.jpg": "In the view from the south, a forested ridge hides the near shore of Crater Lake. The far rim catches the light.",
     // Mono Lake
     "art/5bc298533406.jpg": "Mono Lake occupies the bottom of a much larger bowl. A pale band of shore outlines the water almost as neatly as a pencil line.",
     // Convict Lake
@@ -242,13 +242,13 @@ const viewNotes = {
     // Heron
     "art/d3e6a5ecda7f.jpg": "One leg is tucked up against the heron’s body. The other is so fine that it nearly disappears among the upright stems.",
     // Inside Out
-    "art/2aa16af8be28.jpg": "Two hens peck at a breakfast of sunny-side-up eggs on the lawn. The title gives the joke away a moment after the picture does.",
+    "art/2aa16af8be28.jpg": "Two hens peck at sunny-side-up eggs on the lawn.",
     // Bird’s Eye View
     "art/aec33379ced6.jpg": "Birds circle the Earth at an altitude all their own. The ones crossing the globe seem as large as whole countries.",
     // I Am The Eggman
     "art/f422b40dae50.jpg": "An enormous egg nestles in the crown of a palm tree. Above it a flock rises into the dark, each bird already fully grown.",
     // Birds on a Wire
-    "art/faa0d2105023.jpg": "The birds on the wires look like notes on a musical staff. Brown dedicated this series to his mother, who kept bird feeders at every home.",
+    "art/faa0d2105023.jpg": "The birds on the wires look like notes on a musical staff.",
     // Birdbrain
     "art/7c3837b52958.jpg": "One bird spreads its wings across the forehead of an anatomical figure. Above it, the flock fans out against a black sky.",
     // Thoughts and Words
@@ -588,7 +588,7 @@ const viewNotes = {
   },
   "interior-illuminations": {
     // Starting from Here
-    "art/0e00bb05b9c3.jpg": "A runner and a dog cross the bottom of the picture. Halloween skeletons spotted on walks with his dog Zoe sent Brown back to his own X-rays.",
+    "art/0e00bb05b9c3.jpg": "A runner and a dog cross the bottom of a collage of X-rays. A patchwork of blue and red scans forms an upright figure.",
     // Skull Matrix
     "art/7fb1d38b4274.jpg": "Six views of the skull make a peculiar portrait gallery. Look inside the two pale profiles at the top for birds with wings outstretched.",
     // Self Portrait with Pacemaker
@@ -820,7 +820,7 @@ const viewNotes = {
   },
   "landscape-woodcuts": {
     // Yosemite Falls 1
-    "art/258541842814.jpeg": "Brown made this “woodcut” by simplifying a photograph and painting digitally. Against the white of Yosemite Falls, even the finest branches of the pine stand out.",
+    "art/258541842814.jpeg": "A lone pine stands in front of Yosemite Falls. Even the finest branches stand out against the white of the waterfall.",
     // Yosemite Falls 2
     "art/ac4ba48c763a.jpeg": "In this closer view the waterfall frays into separate strands. Fine golden lines on the cliff face run almost parallel to the falling water.",
     // Shasta Western Landscape
@@ -949,5 +949,83 @@ const viewNotes = {
     "art/db5c8cab844a.jpg": "A solitary figure climbs the stairs inside Harpa. The glass walls and mirrored ceiling multiply the steps into a pattern that seems to continue overhead.",
     // Ice Cream Boy
     "art/f89c8162736a.jpg": "A blue creature on a pink wall holds out a two-scoop ice cream cone. The tip of the painted cone hangs just above the child’s mitten.",
+  },
+};
+
+// Optional context drawn from Mark’s writing. Source titles refer to collection.js.
+const artworkStories = {
+  "nightblooms": {
+    // Birdland — NightBlooms artist’s notes
+    "art/7046825bd069.jpg": "Brown laid flowers on a flatbed scanner and left the lid open. He pieced the individual scans together in Photoshop.",
+    // Venetian Migration — The Weird, The Wild, And The Wonderful / Life is a Series of Adjustments to Other People’s Nuttiness
+    "art/acef6461ad66.jpg": "At a NightBlooms opening, a visitor urged Brown to try invisible ink. His later caption for this print reads, “No invisible ink was used in creating the image.”",
+  },
+  "aerialphotography": {
+    // Grand Canyon and Colorado River — I Could Get Lost In A Closet
+    "art/0c70dba9c718.jpg": "Brown paired this photograph with the story of finding Karen’s lost contact lens at the bottom of the canyon, wedged between two stones in a stream.",
+    // Crater Lake North — Love Loves to Love Love
+    "art/bc7782c9b9f2.jpg": "Brown took this photograph from a friend’s single-engine plane on the way from Palo Alto to Sunriver. Its call sign was “Skywagon 180 Zulu Romeo.”",
+    // Crater Lake South — Karen and Mark’s Year In Review 2024
+    "art/1b10a366b279.jpg": "In their 2024 family letter, Brown recalls stopping at Crater Lake on the way home from ten days with Karen’s family on the Oregon coast.",
+  },
+  "avian-ascensions": {
+    // The Eye Of The Crow — A Selection of Mark’s 2023 Artworks and Photos
+    "art/c010c2e532e0.jpg": "When Brown chose his favorite works of 2023 for his journal, he gave this image a different title, “Homage to Baudelaire.”",
+    // Kill Two Birds With One Stone — A Selection of Mark’s 2023 Artworks and Photos
+    "art/52ef18e0d7b8.jpg": "In his journal Brown titled this piece “Flowering Two Birds With One Bouquet.”",
+    // Tornado Birds — A Selection of Mark’s 2023 Artworks and Photos
+    "art/8830f63d3ad4.jpg": "In his selection of work from 2023, Brown called this “Back In Kansas.”",
+    // Trona Pinnacles Raven Sunrise — Birds Of A Feather & Things With Wings / Child is Father to the Man
+    "art/1738da07813f.jpg": "Brown traces his affinity for ravens to a family barbecue in Amherst. He was five when a crow flew down and perched on his head.",
+    // Pinnacles and Condors — Birds Of A Feather & Things With Wings
+    "art/f8135b2072f9.jpg": "Brown was so absorbed in the condors’ courtship that he forgot to take a picture. The moment he picked up his camera, they flew off.",
+    // Inside Out — The Future of the Future
+    "art/2aa16af8be28.jpg": "Brown made lunch for the two chickens in this photograph. Their names were Feather Duster and Mother Earth.",
+    // Birds on a Wire — Avian Ascensions artist’s notes
+    "art/faa0d2105023.jpg": "Brown dedicated Avian Ascensions to his mother. She kept bird feeders at every house she lived in.",
+    // Birdbrain — Birds Of A Feather & Things With Wings
+    "art/7c3837b52958.jpg": "In his journal Brown calls this a self-portrait. He chose it to open his essay “Birds Of A Feather & Things With Wings.”",
+  },
+  "leaflines": {
+    // Four Orb LeafLine — LeafLines artist’s notes
+    "art/65cad9441e00.jpg": "Brown put LeafLines aside for eleven years. He picked it up again during the pandemic, collecting leaves on daily walks with his dog.",
+    // Elegy for John Leighton — Oscillate an Ocelot
+    "art/30c05c0f102b.jpg": "John Leighton taught Brown to work in stained glass in San Francisco in the early 1980s. Brown remembers that Leighton’s glass always held a surprise.",
+    // T- Sphere Monk — LeafLines artist’s notes
+    "art/7f2b1912b6a4.jpg": "Brown compares making a LeafLine to improvising jazz. He begins with a loose structure and lets the composition take shape as he works.",
+    // Liquidambar Line — Oscillate an Ocelot
+    "art/457533a0724c.jpeg": "Brown paired this piece with a story about a friend balancing rocks. When Brown asked where he got the idea, the answer was “Andy Goldsworthy! Check him out!”",
+  },
+  "landscape-photographs": {
+    // Mono Lake Mirror — Outdoor Life
+    "art/e4893069de5f.jpeg": "Brown’s first visit to Mono Lake was unplanned. An early snowstorm cut a Sierra backpacking trip short and left him a day to spare.",
+    // Pinnacles and Condors — The Weird, The Wild, And The Wonderful
+    "art/653a030cdf39.jpeg": "Brown first explored the Pinnacles as an eleven-year-old Boy Scout. Over the next fifty years he lost count of how often he went back.",
+    // Ano Nuevo Point — Spirits in the Material World
+    "art/80133a4bed39.jpeg": "A friend introduced Brown to this stretch of coast in 1970. He still calls the dunes between Franklin Point and Año Nuevo his “own personal coastal wilderness.”",
+    // Heath View — Life among the Heathens
+    "art/a207b1ec1886.jpeg": "This was the view from the Brown family’s front yard in Heath, Massachusetts. A friend of his father’s sold his parents the land for six dollars an acre.",
+  },
+  "triple-triptychs": {
+    // Strawberry Music — 2023 & Me – Mark and Karen’s Year In Review
+    "art/e61c8974ff05.jpg": "In 2023, after thirty years of going to the Strawberry Music Festival, Brown got to share it with his granddaughter Willow for the first time.",
+  },
+  "interior-illuminations": {
+    // Starting from Here — Interior Illuminations artist’s notes
+    "art/0e00bb05b9c3.jpg": "In October 2022, Brown kept coming across Halloween skeletons on walks with his dog Zoe. Back home, he dug out his own X-rays.",
+    // Self Portrait with Pacemaker — Interior Illuminations artist’s notes
+    "art/fe7b4868a17b.jpg": "For his self-portraits Brown went through years of medical scans, looking for what he calls “the minerals and reefs of my skull and skeleton.”",
+    // Birds in the Hand — A Selection of Mark’s 2023 Artworks and Photos
+    "art/6412caf95d0f.jpg": "In his journal, Brown gave this work a more personal title, “Self Portrait.”",
+  },
+  "angels-of-desire": {
+    // Man Woman and Stroller — Karen and Mark’s Year In Review 2024
+    "art/0c4db918f641.jpg": "Brown included this photograph in his 2024 family letter alongside a passage about Karen’s work with parents. He captioned it “Big Mama and parenting challenges.”",
+  },
+  "landscape-woodcuts": {
+    // Yosemite Falls 1 — Woodless Woodcuts artist’s notes
+    "art/258541842814.jpeg": "Brown made his “Woodless Woodcuts” by stripping detail from photographs, drawing outlines and painting back into the image with digital brushes.",
+    // Mono Lake Negit Island — Lightning, Bioluminesence, Northern Lights and Lava Field Lightbulbs
+    "art/0f57c992dc81.jpeg": "Miles from civilization on Negit Island, Brown’s friend Steve bent down and picked up a vintage light bulb, still intact among the lava rocks.",
   },
 };
