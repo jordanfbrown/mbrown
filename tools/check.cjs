@@ -20,6 +20,10 @@ async function check() {
     assert(await p.locator(".image-area.zoom").count());
     await click("later");
     assert.equal(await p.textContent(".description h2"), "Attraction");
+    await p.click('.inspection [data-action="collection"]');
+    assert(await p.isVisible("details[open] .prose"));
+    await p.click("button.back");
+    assert.equal(await p.textContent(".description h2"), "Attraction");
     await click("locate");
     await p.waitForTimeout(150);
     await p.keyboard.press("e");
@@ -51,9 +55,13 @@ async function check() {
           window.dispatchEvent(new KeyboardEvent("keydown", { key: "e" }));
           if (!viewer.open || slide !== i)
             throw Error("Cannot select " + work.title);
-          if (viewer.querySelector(".description p")?.textContent !== notes[work.file])
-            throw Error("Wrong viewing note for " + work.title);
-          await document.querySelector(".image-area img").decode();
+          const image = viewer.querySelector(".image-area img");
+          if (image.alt !== notes[work.file])
+            throw Error("Wrong alt text for " + work.title);
+          if (viewer.querySelector(".description h2").textContent !== work.title ||
+              viewer.querySelector(".description p"))
+            throw Error("Unexpected label for " + work.title);
+          await image.decode();
           viewer.close();
         }
         return active.works.length;

@@ -194,6 +194,11 @@ kbd {
 .panel.wide {
   width: min(1040px, 92vw);
 }
+.panel .back {
+  max-width: calc(100% - 54px);
+  text-align: left;
+  line-height: 1.5;
+}
 .panel h2 {
   margin: 15px 0 25px;
   font-size: clamp(42px, 4.4vw, 78px);
@@ -311,10 +316,6 @@ kbd {
   margin: 10px 0;
   font-size: clamp(36px, 3.5vw, 72px);
 }
-.reading p {
-  margin: 0;
-  max-width: 68ch;
-}
 .read-actions {
   justify-content: end;
   flex-wrap: wrap;
@@ -398,7 +399,6 @@ kbd {
     display: block;
     margin: 20px 5vw;
   }
-  .reading p,
   .panel .prose {
     font-size: 15px;
   }
@@ -423,9 +423,6 @@ kbd {
 @media (max-height: 550px) {
   .reading {
     margin: 2vh 4vw;
-  }
-  .reading p {
-    font-size: 14px;
   }
   .reading h2 {
     font-size: 28px;

@@ -70,8 +70,10 @@ function rooms() {
   );
 }
 function collection() {
+  const fromArtwork = viewer.open && viewer.classList.contains("inspection");
   panel(
-    `<span class="kicker">Room ${num(current + 1)}</span><h2>${active.name}</h2>
+    `${fromArtwork ? `<button class="back" data-inspect="${slide}">← Back to ${esc(active.works[slide].title)}</button>` : `<span class="kicker">Room ${num(current + 1)}</span>`}
+<h2>${active.name}</h2>
 <details open><summary>Artist’s notes</summary><div class="prose">${active.notes}</div></details>
 <h3>${active.works.length} works</h3><div class="room-list">${active.works.map((w, i) => `<button data-inspect="${i}">${img(w.file)}${esc(w.title)}</button>`).join("")}</div>`,
     "wide",
@@ -92,11 +94,10 @@ function siteMenu() {
 function inspect(i) {
   slide = wrap(i, active.works.length);
   const w = active.works[slide];
-  const note = viewNotes[active.id]?.[w.file];
+  const alt = viewNotes[active.id]?.[w.file] || w.title;
   panel(
-    `<div class="image-area"><img src="${w.file}" alt="${esc(w.title)}"></div>
-<div class="reading"><div class="description"><span class="kicker">${active.name} · ${num(slide + 1)} / ${active.works.length}</span><h2>${esc(w.title)}</h2>
-${note ? `<p>${esc(note)}</p>` : ""}</div>
+    `<div class="image-area"><img src="${w.file}" alt="${esc(alt)}"></div>
+<div class="reading"><div class="description"><span class="kicker">${active.name} · ${num(slide + 1)} / ${active.works.length}</span><h2>${esc(w.title)}</h2></div>
 <div class="read-actions"><div class="tools">${tool("earlier", "Previous work", "left")}${tool("zoom", "Zoom artwork", "inspect")}${tool("later", "Next work", "right")}</div>
 <button data-action="locate">View in room</button><button data-action="collection">Artist’s notes</button><a href="#contact">Print inquiry ↗</a></div></div>`,
     "inspection",

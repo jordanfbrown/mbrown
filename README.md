@@ -9,7 +9,7 @@ You start facing *Birdland* in NightBlooms. Turn around to explore the aisles be
 - Drag to look around. Tap or click the floor to walk there.
 - Walk with W and S, sidestep with A and D, or use the arrow keys to walk and turn. Hold Shift to move faster.
 - Select an artwork or its label, or press E to inspect the work straight ahead. Click the image to zoom and drag to pan. Swipe an unzoomed image or use the left and right arrows to change works. Escape closes the viewer.
-- Select the room title to read Mark’s series notes or open a work directly. **View in room** places you in front of that work.
+- Select the room title to read Mark’s series notes or open a work directly. From an open artwork, choose **Artist’s notes** to read about the series, then use the back button above the series title to return to the piece. **View in room** places you in front of that work.
 - Use **Rooms** or the arrows at lower right to change projects. Each room has its own link, such as [Iceland](index.html#room/iceland).
 - The menu includes the original [gallery index](index.html#galleries), books, journal, biography and contact page.
 
@@ -17,10 +17,10 @@ You start facing *Birdland* in NightBlooms. Turn around to explore the aisles be
 
 This gallery based on [mbrownarts.com](https://mbrownarts.com/) includes 13 galleries with 462 artwork entries, 58 unique book titles, 47 journal posts, five press items and the biography. The original import consolidated repeated book listings. Two old image URLs returned page-not-found responses in The Life of a Cowboy and You Nailed It.
 
-- `collection.js` contains the archive and Mark’s writing. Originals in `art/` supply the full-size inspection view. The brief observations in `notes.js` were written for the tour. Each note is keyed by series ID and image filename so it stays with the work if you rearrange the gallery.
+- `collection.js` contains the archive and Mark’s writing. Originals in `art/` supply the full-size inspection view. The 3D viewer uses the descriptions in `notes.js` as image alt text. Each entry is keyed by series ID and image filename. Only the series, position and title appear in the visible artwork label.
 - `room.js` builds the scene, renders reflections and handles movement. `gallery.js` and `gallery.css` handle the tour interface. `app.js` and `style.css` handle routing and the archive pages.
 - `textures/` holds the surface materials and a WebP preview pack per room. Local file security limits direct use of local image paths in WebGL. The browser loads one room pack at a time. If images or their order change, regenerate the packs from the project root with `node tools/prepare.cjs` using Node.js and Sharp.
-- Run `node tools/check.cjs` from the project root with Playwright and Google Chrome installed. It checks navigation, selects each framed work from its viewing position, decodes the original image, checks note coverage and reports animation frame rates during camera turns. Load time and still views are excluded. Frame rate varies with device, display and browser.
+- Run `node tools/check.cjs` from the project root with Playwright and Google Chrome installed. It checks navigation, selects each framed work from its viewing position, decodes the original image, checks the artwork labels and alt text and reports animation frame rates during camera turns. Load time and still views are excluded. Frame rate varies with device, display and browser.
 
 The contact and subscription links use the original site. Publisher, press, video and other external links require internet access. The gallery does not sync with WordPress.
 
